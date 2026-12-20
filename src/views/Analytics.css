@@ -1,0 +1,261 @@
+.analytics-view {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Stat Cards */
+.analytics-stat-card {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 130px;
+}
+
+.stat-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-card-header h4 {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.energy-icon { color: #f59e0b; }
+.water-icon { color: #0ea5e9; }
+.anomaly-icon { color: var(--status-critical); }
+.normal-icon { color: var(--status-normal); }
+
+.stat-card-body {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 10px;
+  margin-bottom: 6px;
+}
+
+.stat-number {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.stat-unit {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 555;
+}
+
+.stat-card-footer {
+  font-size: 0.725rem;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+/* Chart Cards Grid */
+.chart-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.correlation-chart-wide {
+  grid-column: span 2;
+}
+
+@media (max-width: 1024px) {
+  .correlation-chart-wide {
+    grid-column: span 1;
+  }
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chart-title-icon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chart-title-icon h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.chart-badge {
+  font-size: 0.7rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.chart-body {
+  flex-grow: 1;
+}
+
+/* Custom Tooltip */
+.chart-tooltip {
+  padding: 10px 14px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.tooltip-time {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.tooltip-value {
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Lower Section: Rule block + logs */
+.anomalies-log-section {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .anomalies-log-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+.analytics-info-block {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-block-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 8px;
+}
+
+.info-icon {
+  color: var(--secondary);
+}
+
+.info-block-header h4 {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.info-block-body {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.rule-spacer {
+  margin-top: 12px;
+}
+
+/* Anomalies list card */
+.anomalies-table-panel {
+  grid-column: span 2;
+  padding: 20px;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 900px) {
+  .anomalies-table-panel {
+    grid-column: span 1;
+  }
+}
+
+.anomalies-table-panel h4 {
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 8px;
+}
+
+.anomalies-list-container {
+  flex-grow: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.no-anomalies-view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.success-check-badge {
+  background: var(--status-normal-bg);
+  color: var(--status-normal);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.anomaly-log-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.03);
+  border: 1px solid rgba(239, 68, 68, 0.1);
+}
+
+.anomaly-row-icon {
+  color: var(--status-critical);
+  flex-shrink: 0;
+}
+
+.anomaly-row-details {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.anomaly-row-msg {
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.anomaly-row-meta {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}

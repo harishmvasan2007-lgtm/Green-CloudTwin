@@ -1,0 +1,463 @@
+.dashboard-view {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Metric Panels */
+.metric-panel {
+  padding: 20px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 120px;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.metric-panel:hover {
+  transform: translateY(-2px);
+}
+
+.metric-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.metric-title {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.metric-icon-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.metric-icon-circle.bg-success {
+  background: var(--status-normal-bg);
+  color: var(--status-normal);
+}
+
+.metric-icon-circle.bg-danger {
+  background: var(--status-critical-bg);
+  color: var(--status-critical);
+}
+
+.metric-icon-circle.bg-energy {
+  background: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+}
+
+.metric-icon-circle.bg-water {
+  background: rgba(14, 165, 233, 0.1);
+  color: #0ea5e9;
+}
+
+.metric-icon-circle.bg-occupants {
+  background: rgba(168, 85, 247, 0.1);
+  color: #a855f7;
+}
+
+.metric-value-wrapper {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.metric-value {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.metric-unit {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.metric-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-left: auto;
+  font-weight: 500;
+}
+
+/* Dashboard Layout grid - Main section */
+.dashboard-main-section {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .dashboard-main-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Health Gauge */
+.health-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: space-between;
+}
+
+.health-gauge-container {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin: 16px 0;
+}
+
+.health-gauge {
+  width: 100%;
+  height: 100%;
+}
+
+.gauge-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.03);
+}
+
+.gauge-fill {
+  fill: none;
+  transition: stroke-dasharray var(--transition-normal);
+}
+
+.health-score-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.health-score {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.health-status-text {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  margin-top: 4px;
+  color: var(--text-secondary);
+}
+
+.health-note {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Zones Summary Card */
+.zones-summary-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.card-header-row h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.btn-link {
+  background: transparent;
+  border: none;
+  color: var(--secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all var(--transition-fast);
+}
+
+.btn-link:hover {
+  color: #38bdf8;
+  transform: translateX(2px);
+}
+
+.zones-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  max-height: 200px;
+}
+
+.zone-summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  transition: background var(--transition-fast);
+}
+
+.zone-summary-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.zone-info-block {
+  display: flex;
+  flex-direction: column;
+  width: 180px;
+}
+
+.zone-item-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.zone-item-floor {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.zone-item-metrics {
+  display: flex;
+  gap: 20px;
+}
+
+.item-metric {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.item-metric span {
+  font-weight: 550;
+  color: var(--text-primary);
+}
+
+.zone-status-badge {
+  width: 75px;
+  justify-content: center;
+}
+
+/* Bottom Grid Cards */
+.bottom-card {
+  padding: 20px;
+  height: 260px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.bottom-card-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.alert-count-indicator {
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-weight: 600;
+  background: var(--status-normal-bg);
+  color: var(--status-normal);
+}
+
+.alert-count-indicator.critical {
+  background: var(--status-critical-bg);
+  color: var(--status-critical);
+}
+
+.ticket-count-indicator {
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+}
+
+.empty-panel-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  gap: 8px;
+  color: var(--text-muted);
+}
+
+.empty-panel-message .success-emoji {
+  font-size: 1.6rem;
+}
+
+.empty-panel-message p {
+  font-size: 0.8rem;
+  text-align: center;
+  max-width: 250px;
+}
+
+.dashboard-alerts-list, .dashboard-tickets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dash-alert-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid var(--border-color);
+}
+
+.dash-alert-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-warning .dash-alert-dot {
+  background-color: var(--status-warning);
+  box-shadow: 0 0 6px var(--status-warning);
+}
+
+.status-critical .dash-alert-dot {
+  background-color: var(--status-critical);
+  box-shadow: 0 0 6px var(--status-critical);
+}
+
+.dash-alert-details {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.dash-alert-msg {
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.dash-alert-time {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.view-more-alerts {
+  background: transparent;
+  border: none;
+  color: var(--secondary);
+  font-size: 0.75rem;
+  cursor: pointer;
+  font-weight: 600;
+  text-align: center;
+  padding-top: 4px;
+}
+
+.view-more-alerts:hover {
+  text-decoration: underline;
+}
+
+/* Dashboard ticket list rows */
+.dash-ticket-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid var(--border-color);
+  transition: background var(--transition-fast);
+}
+
+.dash-ticket-row:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.dash-ticket-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.dash-ticket-details {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+.dash-ticket-issue {
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dash-ticket-meta {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.badge-ticket-status {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.badge-ticket-status.status-pending {
+  background-color: var(--status-critical-bg);
+  color: var(--status-critical);
+}
+
+.badge-ticket-status.status-in-progress {
+  background-color: var(--status-warning-bg);
+  color: var(--status-warning);
+}
+
+.badge-ticket-status.status-resolved {
+  background-color: var(--status-normal-bg);
+  color: var(--status-normal);
+}
